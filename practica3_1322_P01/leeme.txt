@@ -1,0 +1,37 @@
+PRÁCTICA 3: IP, UDP e ICMP
+
+AUTORES:
+
+- Alejandro Fernández Fernández
+- Marcos Jiménez de las Moras
+- Grupo: 1322
+- Pareja: 01
+
+CRITERIOS DE EVALUACIÓN:
+
+1. Normativa de entrega cumplida en su totalidad:
+   - Realizado: Se incluyen los 7 archivos .py pedidos y este leeme.txt en practica3_1322_P01.zip sin ficheros extra.
+
+2. Fichero leeme.txt bien explicado:
+   - Realizado: Se incluyen los autores, comentarios y el estado junto con la validación de cada criterio.
+
+3. Recibir y enviar datagramas UDP sin opciones IP ni fragmentación:
+   - Realizado: Probado entre h1 y h2 con --debug; en Wireshark las cabeceras IP/UDP son correctas y h2 muestra todos los campos pedidos.
+
+4. Recibir y enviar mensajes ICMP sin opciones IP ni fragmentación (incluyendo pruebas con ping estándar):
+   - Realizado: Probado entre h1 y h2 viendo los 2 Echo Reply en Wireshark y el RTT en h1. Con ping desde h2 a h1 salen respuestas duplicadas con ttl=40 y (DUP!).
+
+5. Enviar y recibir correctamente mensajes ICMP con opciones IP:
+   - Realizado: Probado con --addOptions; en Wireshark se ve la cabecera IP de 32 bytes con checksum válido y llegan bien los Echo Reply y el RTT.
+
+6. Enviar y recibir mensajes ICMP con un tamaño determinado:
+   - Realizado: Añadida la opción --icmpsize en practica3.py rellenando de la A a la Z. Validado en Wireshark con tamaños pares e impares comprobando longitud y checksum.
+
+7. Enviar datagramas UDP con fragmentación:
+   - Realizado: Probado con --dataFile (>3000 bytes) tanto con MTU 1500 como bajándola a 658 con ifconfig; Wireshark muestra todos los fragmentos y offsets correctos.
+
+8. Enviar datagramas UDP con fragmentación y opciones IP:
+   - Realizado: Probado combinando --dataFile (>3000 bytes), --addOptions y MTU 658; cada fragmento lleva cabecera de 32 bytes y se reensamblan sin errores en Wireshark.
+
+9. Enviar datagramas UDP fuera de la subred actual:
+   - Realizado: Enviando UDP desde h1 a 8.8.8.8, comprobado en Wireshark que resuelve por ARP la MAC del gateway (10.0.0.3) y envía ahí la trama manteniendo 8.8.8.8 en IP.
